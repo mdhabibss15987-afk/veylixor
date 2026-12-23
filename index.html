@@ -330,21 +330,39 @@ async function placeOrder(){
  }catch(error){msg.innerText="Could not submit request: "+error.message;}
  finally{btn.disabled=false;}
 }
+async function verifyAdminAccess(){
+ // A valid Supabase login alone does NOT make someone an admin.
+ // The profiles table must confirm role=admin for this authenticated user.
+ const {data:{user},error:userError}=await db.auth.getUser();
+ if(userError||!user)throw new Error("আপনি লগইন করেননি।");
+ const {data:profile,error:profileError}=await db.from("profiles")
+  .select("role").eq("id",user.id).maybeSingle();
+ if(profileError)throw new Error("Admin role যাচাই করা যায়নি। Supabase profiles RLS/schema পরীক্ষা করুন।");
+ if(String(profile?.role||"").toLowerCase()!=="admin")
+  throw new Error("এই অ্যাকাউন্টে Admin অনুমতি নেই।");
+ isAdmin=true;
+ return true;
+}
 async function adminLogin(){
  const btn=document.getElementById("login_btn");
  const msg=document.getElementById("admin_msg");
  const email=document.getElementById("a_email").value.trim();
  const password=document.getElementById("a_pass").value;
+ isAdmin=false;document.getElementById("admin_panel").style.display="none";
  if(!email||!password){msg.innerText="Enter admin email and password.";return;}
- btn.disabled=true;msg.innerText="Logging in...";
+ btn.disabled=true;msg.innerText="Logging in and checking admin permission...";
  try{
   const {error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
-  isAdmin=true;
+  await verifyAdminAccess();
   document.getElementById("admin_panel").style.display="block";
-  msg.innerText="Login successful!";
+  msg.innerText="Admin login successful.";
   await loadOrders();
- }catch(error){msg.innerText="Login failed: "+error.message;}
+ }catch(error){
+  isAdmin=false;await db.auth.signOut();
+  document.getElementById("admin_panel").style.display="none";
+  msg.innerText="Login blocked: "+error.message;
+ }
  finally{btn.disabled=false;}
 }
 async function adminLogout(){
@@ -402,10 +420,15 @@ document.getElementById("orders_list").addEventListener("click",event=>{
 });
 async function checkSession(){
  const {data,error}=await db.auth.getSession();
- if(!error&&data.session){
-  isAdmin=true;
+ if(error||!data.session){isAdmin=false;return;}
+ try{
+  await verifyAdminAccess();
   document.getElementById("admin_panel").style.display="block";
   await loadOrders();
+ }catch(error){
+  isAdmin=false;
+  document.getElementById("admin_panel").style.display="none";
+  document.getElementById("admin_msg").innerText="Admin access not granted: "+error.message;
  }
 }
 showPaymentInfo();
