@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#050a1f;color:#fff;margin:0;padding:20px;max-width:900px;margin:auto}
-h1{color:#38bdf8}
+h1{color:#38bdf8}h2{color:#e2e8f0}
 .card{background:#0e1738;padding:20px;border-radius:14px;margin:16px 0;border:1px solid #26365e}
 input,select{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #334155;background:#172554;color:white}
 label{display:block;margin-top:10px;color:#cbd5e1}
@@ -21,17 +21,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .order{background:#080f27;padding:15px;border-radius:10px;margin:12px 0;border:1px solid #334155;overflow-wrap:anywhere}
 .status{display:inline-block;padding:6px 10px;border-radius:6px;font-weight:bold;margin:8px 0}
 .pending{background:#854d0e}.approved{background:#166534}.rejected{background:#991b1b}
-.message{color:#38bdf8;font-weight:bold;overflow-wrap:anywhere}
-.small{color:#94a3b8;font-size:12px}
+.message{color:#38bdf8;font-weight:bold;overflow-wrap:anywhere}.small{color:#94a3b8;font-size:12px}
 #admin_panel{display:none}
 .payment-box{background:#080f27;border:1px solid #e11d48;border-radius:12px;padding:15px;margin:12px 0}
 .payment-number{font-size:26px;font-weight:bold;color:#f472b6;margin:14px 0}
 .payment-instruction{color:#cbd5e1;line-height:1.8;font-size:14px}
 .hidden{display:none!important}
-.hero{text-align:center;padding:15px 0}
-.hero h1{font-size:34px}
-.package,.service{background:#101e43;padding:14px;border-radius:9px;margin:8px 0;line-height:1.6}
-.price{color:#38bdf8;font-weight:bold}
+.hero{text-align:center;padding:20px 0}.hero h1{font-size:38px;margin-bottom:8px}
+.package,.service{background:#101e43;padding:16px;border-radius:10px;margin:12px 0;line-height:1.6;border:1px solid #26365e}
+.price{color:#38bdf8;font-weight:bold}.package-price{font-size:25px;color:#38bdf8;font-weight:bold}
+.package small{color:#94a3b8}.package.featured{border:1px solid #38bdf8}
 .footer{text-align:center;color:#94a3b8;padding:25px 10px;font-size:13px}
 ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 #ai_chat_toggle{position:fixed;left:18px;bottom:20px;z-index:1000;background:#2563eb;color:#fff;border:1px solid #38bdf8;border-radius:30px;padding:14px 18px;box-shadow:0 4px 18px #0009}
@@ -45,12 +44,15 @@ ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 .ai_msg.bot{background:#172554;align-self:flex-start;color:#e2e8f0}
 .ai_msg.user{background:#1d4ed8;align-self:flex-end;color:#fff}
 .ai_chat_form{display:flex;gap:7px;padding:10px;border-top:1px solid #334155;background:#080f27}
-#ai_chat_input{flex:1;min-width:0;margin:0}
-#ai_chat_send{margin:0;padding:10px 13px}
+#ai_chat_input{flex:1;min-width:0;margin:0}#ai_chat_send{margin:0;padding:10px 13px}
 .ai_chat_note{font-size:11px;color:#94a3b8;padding:0 12px 9px;background:#080f27}
+#whatsapp_float{position:fixed;right:15px;bottom:20px;z-index:999;background:#16a34a;color:white;padding:13px 17px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 18px #0009}
+.selected-price{background:#080f27;border:1px solid #38bdf8;border-radius:10px;padding:13px;margin:12px 0}
 @media(max-width:480px){
+body{padding:12px}.hero h1{font-size:32px}.card{padding:15px}
 #ai_chat_toggle{bottom:78px}
 #ai_chat_panel{bottom:132px;height:min(480px,calc(100vh - 150px))}
+#whatsapp_float{bottom:18px;right:12px}
 }
 </style>
 </head>
@@ -60,13 +62,14 @@ ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 <p>Powering the Digital Future</p>
 <p>VPS Hosting, Server Setup and Support</p>
 </div>
+
 <div class="card">
 <h2>Our Services</h2>
 <div class="service">
 <b>1. VPS Hosting</b>
 <p>Virtual private servers for websites, applications and business projects.</p>
 <ul><li>Basic, Pro and Ultra package options</li><li>Server location and configuration confirmed before payment</li><li>Order assistance through WhatsApp</li></ul>
-<span class="price">Contact for Price</span>
+<span class="price">Starting from ৳999 / Month</span>
 </div>
 <div class="service">
 <b>2. VPS Server Setup</b>
@@ -88,13 +91,15 @@ ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 <p class="payment-instruction">Service availability, server location, work scope and final price will be confirmed before payment. Do not send payment until veylixor confirms the amount.</p>
 <button class="whatsapp-btn" onclick="contactSupport('Hello veylixor, I want to know about your services and pricing.')">Contact for Price on WhatsApp</button>
 </div>
+
 <div class="card">
 <h2>Our VPS Packages</h2>
-<div class="package">Basic — 4GB RAM — <span class="price">Contact for Price</span></div>
-<div class="package">Pro — 8GB RAM — <span class="price">Contact for Price</span></div>
-<div class="package">Ultra — 16GB RAM — <span class="price">Contact for Price</span></div>
-<p class="small">CPU, storage, bandwidth, IP address and server location will be confirmed with the customer before order payment.</p>
+<div class="package"><b>Basic VPS</b><p>4GB RAM</p><div class="package-price">৳999 <small>/ Month</small></div><p>Suitable for websites and small projects.</p></div>
+<div class="package featured"><b>Pro VPS</b><p>8GB RAM</p><div class="package-price">৳1,599 <small>/ Month</small></div><p>Suitable for growing websites and applications.</p></div>
+<div class="package"><b>Ultra VPS</b><p>16GB RAM</p><div class="package-price">৳2,999 <small>/ Month</small></div><p>Suitable for larger projects and workloads.</p></div>
+<p class="small">CPU, SSD Storage, Bandwidth, IP Address and Server Location will be confirmed before payment. Package availability is subject to supplier confirmation.</p>
 </div>
+
 <div class="card">
 <h2>Request a VPS or Service</h2>
 <p class="payment-instruction">First submit a quote request without payment. We will confirm the price and service details. After confirmation, you can submit a payment order with your Transaction ID.</p>
@@ -102,14 +107,15 @@ ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 <label for="c_email">Email Address</label><input id="c_email" type="email" autocomplete="email" placeholder="Email Address">
 <label for="c_phone">Phone / WhatsApp Number</label><input id="c_phone" autocomplete="tel" placeholder="Phone / WhatsApp Number">
 <label for="c_package">Select Service / Package</label>
-<select id="c_package">
-<option value="VPS Hosting - Basic 4GB RAM">VPS Hosting — Basic 4GB RAM</option>
-<option value="VPS Hosting - Pro 8GB RAM">VPS Hosting — Pro 8GB RAM</option>
-<option value="VPS Hosting - Ultra 16GB RAM">VPS Hosting — Ultra 16GB RAM</option>
-<option value="VPS Server Setup">VPS Server Setup — One-time</option>
-<option value="Monthly Server Management">Monthly Server Management</option>
-<option value="WhatsApp Technical Support">WhatsApp Technical Support</option>
+<select id="c_package" onchange="updateSelectedPrice()">
+<option value="VPS Hosting - Basic 4GB RAM - 999 BDT/month" data-price="999">Basic VPS — 4GB RAM — ৳999/month</option>
+<option value="VPS Hosting - Pro 8GB RAM - 1599 BDT/month" data-price="1599">Pro VPS — 8GB RAM — ৳1,599/month</option>
+<option value="VPS Hosting - Ultra 16GB RAM - 2999 BDT/month" data-price="2999">Ultra VPS — 16GB RAM — ৳2,999/month</option>
+<option value="VPS Server Setup" data-price="">VPS Server Setup — One-time</option>
+<option value="Monthly Server Management" data-price="">Monthly Server Management</option>
+<option value="WhatsApp Technical Support" data-price="">WhatsApp Technical Support</option>
 </select>
+<div class="selected-price" id="selected_price">Selected Price: <strong class="price">৳999 / Month</strong></div>
 <label for="c_request_type">Request Type</label>
 <select id="c_request_type" onchange="updateRequestMode()">
 <option value="quote">Request price / quotation (no payment now)</option>
@@ -132,16 +138,18 @@ ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 </div>
 <label for="c_trx">Payment Transaction ID</label><input id="c_trx" placeholder="Enter Transaction ID after payment">
 </div>
-<button id="order_btn" onclick="placeOrder()">Submit Request</button>
+<button id="order_btn" onclick="placeOrder()">Request Price</button>
 <p id="order_msg" class="message" aria-live="polite"></p>
 <button class="whatsapp-btn" onclick="contactSupport()">WhatsApp Support</button>
 </div>
+
 <div class="card">
 <h2>Customer Support</h2>
 <p>Need help with VPS hosting, setup, management or payment?</p>
 <p>WhatsApp: +8801917716922</p>
 <button class="whatsapp-btn" onclick="contactSupport('Hello veylixor, I need technical support.')">Chat With Us on WhatsApp</button>
 </div>
+
 <div class="card">
 <h2>Admin Login</h2>
 <input id="a_email" type="email" placeholder="Admin Email" autocomplete="username">
@@ -156,9 +164,11 @@ ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 </div>
 <p id="admin_msg" class="message" aria-live="polite"></p>
 </div>
+
 <div class="footer">
 <p>veylixor — Cloud Infrastructure</p><p>Powering the Digital Future</p><p>WhatsApp Support: +8801917716922</p>
 </div>
+
 <button id="ai_chat_toggle" type="button" onclick="toggleAIChat()">🤖 AI Support</button>
 <section id="ai_chat_panel" aria-label="veylixor AI Customer Support">
 <div class="ai_chat_head">
@@ -173,6 +183,7 @@ ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
 <div class="ai_chat_note">AI সহকারী ভুল করতে পারে। পেমেন্ট, মূল্য ও সার্ভার অ্যাক্সেস WhatsApp-এ নিশ্চিত করুন।</div>
 </section>
 <a id="whatsapp_float" href="https://wa.me/8801917716922" target="_blank" rel="noopener">WhatsApp</a>
+
 <script>
 const SUPABASE_URL="https://sofvpoatgwsijisfeova.supabase.co";
 const SUPABASE_KEY="sb_publishable_ELzRS1IpA-UnY-dfvMcdBA_WCb4qZU2";
@@ -181,8 +192,6 @@ const WHATSAPP_NUMBER="8801917716922";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let isAdmin=false;
 let busyOrders=new Set();
-
-// Ensure this matches the deployed Supabase Edge Function name.
 const AI_FUNCTION_URL=SUPABASE_URL+"/functions/v1/clever-responder";
 let aiChatHistory=[];
 
@@ -251,6 +260,17 @@ async function copyBkash(){
   alert("bKash number: "+BKASH_NUMBER);
  }
 }
+function updateSelectedPrice(){
+ const select=document.getElementById("c_package");
+ const option=select.options[select.selectedIndex];
+ const price=option.dataset.price;
+ const display=document.getElementById("selected_price");
+ if(price){
+  display.innerHTML='Selected Price: <strong class="price">৳'+Number(price).toLocaleString("en-US")+' / Month</strong>';
+ }else{
+  display.innerHTML='Selected Price: <strong class="price">Contact for Price</strong>';
+ }
+}
 function updateRequestMode(){
  const mode=document.getElementById("c_request_type").value;
  const paid=mode==="payment";
@@ -270,21 +290,36 @@ async function placeOrder(){
  const email=document.getElementById("c_email").value.trim();
  const phone=document.getElementById("c_phone").value.trim();
  const mode=document.getElementById("c_request_type").value;
+ const packageSelect=document.getElementById("c_package");
+ const selectedOption=packageSelect.options[packageSelect.selectedIndex];
+ const packageName=packageSelect.value;
+ const packagePrice=selectedOption.dataset.price;
  const payment=mode==="payment"?document.getElementById("c_pay").value:"Quote Request - No Payment";
- const packageName=document.getElementById("c_package").value;
  const trx=mode==="payment"?document.getElementById("c_trx").value.trim():"QUOTE-"+Date.now();
  if(!name||!email||!phone){msg.innerText="Please enter your name, email and phone number.";return;}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.innerText="Please enter a valid email address.";return;}
+ if(mode==="payment"&&!packagePrice){msg.innerText="Please contact veylixor to confirm the service price before payment.";return;}
  if(mode==="payment"&&trx.length<5){msg.innerText="Please enter a valid Transaction ID.";return;}
  if(mode==="payment"&&!confirm("Have you already confirmed the exact price with veylixor and completed the payment?"))return;
  btn.disabled=true;msg.innerText="Submitting request...";
  const requestLabel=mode==="quote"?"PRICE QUOTE REQUEST — ":"PAID ORDER — ";
- const data={customer_name:name,customer_email:email,customer_phone:phone,package:requestLabel+packageName,payment_method:payment,transaction_id:trx,status:"pending"};
+ const finalPackage=packageName+(packagePrice?" | Listed Price: BDT "+packagePrice+"/month":"");
+ const data={
+  customer_name:name,customer_email:email,customer_phone:phone,
+  package:requestLabel+finalPackage,payment_method:payment,
+  transaction_id:trx,status:"pending"
+ };
  try{
   const {error}=await db.from("orders").insert([data]);
   if(error)throw error;
-  msg.innerText=mode==="quote"?"Your price request was submitted. veylixor will contact you to confirm the price. No payment has been requested.":"Your paid order was submitted. Admin will verify your payment and Transaction ID before approval.";
-  const waMessage="Hello veylixor, I submitted a "+(mode==="quote"?"price request":"paid order")+".\nName: "+name+"\nService/Package: "+packageName+"\nEmail: "+email+"\nPhone: "+phone+(mode==="payment"?"\nPayment: "+payment+"\nTransaction ID: "+trx:"\nPlease confirm the price and details.");
+  msg.innerText=mode==="quote"
+   ?"Your price request was submitted. veylixor will contact you to confirm the price. No payment has been requested."
+   :"Your paid order was submitted. Admin will verify your payment and Transaction ID before approval.";
+  const waMessage="Hello veylixor, I submitted a "+(mode==="quote"?"price request":"paid order")+
+   ".\nName: "+name+"\nService/Package: "+packageName+
+   "\nListed Price: "+(packagePrice?"BDT "+packagePrice+"/month":"Contact for Price")+
+   "\nEmail: "+email+"\nPhone: "+phone+
+   (mode==="payment"?"\nPayment: "+payment+"\nTransaction ID: "+trx:"\nPlease confirm the price and details.");
   const link=document.createElement("a");
   link.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(waMessage);
   link.target="_blank";link.rel="noopener";link.innerText="Continue on WhatsApp";
@@ -329,8 +364,16 @@ async function loadOrders(){
   const statusClass=status==="approved"?"approved":status==="rejected"?"rejected":"pending";
   const id=escapeHTML(o.id);
   const isQuote=String(o.payment_method||"").toLowerCase().includes("quote request");
-  const actions=status==="pending"&&o.id!=null?`<button class="approve" data-id="${id}" data-status="approved">${isQuote?"Mark Reviewed":"Approve Paid Order"}</button><button class="reject" data-id="${id}" data-status="rejected">Reject</button>`:"<p>Order already processed.</p>";
-  return `<div class="order"><b>${escapeHTML(o.customer_name)}</b><p><strong>Request:</strong> ${isQuote?"Price / Service Quote":"Paid Order"}</p><p>Package / Service: ${escapeHTML(o.package)}</p><p>Email: ${escapeHTML(o.customer_email)}</p><p>Phone: ${escapeHTML(o.customer_phone)}</p><p>Payment: ${escapeHTML(o.payment_method)}</p><p>Transaction ID: ${escapeHTML(o.transaction_id)}</p><span class="status ${statusClass}">Status: ${escapeHTML(status.toUpperCase())}</span><p class="small">${escapeHTML(o.created_at)}</p>${actions}</div>`;
+  const actions=status==="pending"&&o.id!=null
+   ?`<button class="approve" data-id="${id}" data-status="approved">${isQuote?"Mark Reviewed":"Approve Paid Order"}</button><button class="reject" data-id="${id}" data-status="rejected">Reject</button>`
+   :"<p>Order already processed.</p>";
+  return `<div class="order"><b>${escapeHTML(o.customer_name)}</b>
+  <p><strong>Request:</strong> ${isQuote?"Price / Service Quote":"Paid Order"}</p>
+  <p>Package / Service: ${escapeHTML(o.package)}</p>
+  <p>Email: ${escapeHTML(o.customer_email)}</p><p>Phone: ${escapeHTML(o.customer_phone)}</p>
+  <p>Payment: ${escapeHTML(o.payment_method)}</p><p>Transaction ID: ${escapeHTML(o.transaction_id)}</p>
+  <span class="status ${statusClass}">Status: ${escapeHTML(status.toUpperCase())}</span>
+  <p class="small">${escapeHTML(o.created_at)}</p>${actions}</div>`;
  }).join("");
 }
 async function updateOrder(id,newStatus,button){
@@ -367,6 +410,7 @@ async function checkSession(){
 }
 showPaymentInfo();
 updateRequestMode();
+updateSelectedPrice();
 checkSession();
 </script>
 </body>
