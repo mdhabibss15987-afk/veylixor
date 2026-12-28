@@ -85,17 +85,17 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div class="package">
       <h3>Basic</h3><div class="package-price">৳999<small> / month</small></div>
       <ul><li>4 GB RAM</li><li>Basic VPS usage</li><li>Standard support</li></ul>
-      <button type="button" onclick="choosePlan('Basic',300)">Choose Basic</button>
+      <button type="button" onclick="choosePlan('Basic',999)">Choose Basic</button>
     </div>
     <div class="package featured">
       <h3>Pro</h3><div class="package-price">৳1,599<small> / month</small></div>
       <ul><li>8 GB RAM</li><li>Business projects</li><li>Priority order assistance</li></ul>
-      <button type="button" onclick="choosePlan('Pro',600)">Choose Pro</button>
+      <button type="button" onclick="choosePlan('Pro',1599)">Choose Pro</button>
     </div>
     <div class="package">
       <h3>Ultra</h3><div class="package-price">৳2,999<small> / month</small></div>
       <ul><li>16 GB RAM</li><li>Higher resource needs</li><li>Priority order assistance</li></ul>
-      <button type="button" onclick="choosePlan('Ultra',1000)">Choose Ultra</button>
+      <button type="button" onclick="choosePlan('Ultra',2999)">Choose Ultra</button>
     </div>
   </div>
   <p class="notice">দ্রষ্টব্য: CPU core, SSD/NVMe storage, bandwidth, IPv4, server location এবং renewal terms সরবরাহকারীর কাছ থেকে নিশ্চিত না হওয়া পর্যন্ত নির্দিষ্ট করে প্রতিশ্রুতি দেওয়া হচ্ছে না।</p>
@@ -219,8 +219,8 @@ const configured = value => value && !String(value).startsWith("PASTE_") && !Str
 function setMessage(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type;}
 function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function normalizePhone(v){return String(v||"").replace(/[^\d]/g,"");}
-function choosePlan(plan,amount){$("plan").value=plan;$("selected_price").textContent=amount?`নির্বাচিত প্যাকেজ: ${plan} — ৳${amount} / মাস`:"Custom package — মূল্য আলোচনা সাপেক্ষে";$("order_section").scrollIntoView({behavior:"smooth"});}
-function updatePrice(){const p=$("plan").value;$("selected_price").textContent=PRICE[p]?`নির্বাচিত প্যাকেজ: ${p} — ৳${PRICE[p]} / মাস`:p==="Custom"?"Custom package — মূল্য আলোচনা সাপেক্ষে":"প্যাকেজ নির্বাচন করলে মূল্য এখানে দেখাবে।";}
+function choosePlan(plan,amount){$("plan").value=plan;$("selected_price").textContent=amount?`নির্বাচিত প্যাকেজ: ${plan} — ৳${amount.toLocaleString("en-US")} / মাস`:"Custom package — মূল্য আলোচনা সাপেক্ষে";$("order_section").scrollIntoView({behavior:"smooth"});}
+function updatePrice(){const p=$("plan").value;$("selected_price").textContent=PRICE[p]?`নির্বাচিত প্যাকেজ: ${p} — ৳${PRICE[p].toLocaleString("en-US")} / মাস`:p==="Custom"?"Custom package — মূল্য আলোচনা সাপেক্ষে":"প্যাকেজ নির্বাচন করলে মূল্য এখানে দেখাবে।";}
 function setupPayment(){["bkash","nagad","rocket"].forEach(k=>{$(k+"_display").textContent=configured(SITE_CONFIG.payment[k])?SITE_CONFIG.payment[k]:"পেমেন্ট নম্বর সেট করা হয়নি";});}
 function copyPayment(k){const v=SITE_CONFIG.payment[k];if(!configured(v)){alert("এই পেমেন্ট নম্বরটি এখনো সেট করা হয়নি।");return;}navigator.clipboard?.writeText(v).then(()=>alert("নম্বর কপি হয়েছে।")).catch(()=>alert(v));}
 function setupWhatsApp(){const n=normalizePhone(SITE_CONFIG.whatsappNumber);const ok=n.length>=10&&!String(SITE_CONFIG.whatsappNumber).startsWith("PASTE_");const url=ok?"https://wa.me/"+n+"?text="+encodeURIComponent("Hello veylixor, I need support regarding VPS hosting."):"#";$("whatsapp_link").href=url;$("whatsapp_float").href=url;if(!ok){$("whatsapp_link").addEventListener("click",e=>{e.preventDefault();alert("WhatsApp নম্বর এখনো সেট করা হয়নি।");});$("whatsapp_float").addEventListener("click",e=>{e.preventDefault();alert("WhatsApp নম্বর এখনো সেট করা হয়নি।");});$("contact_note").textContent="WhatsApp নম্বর যোগ করতে HTML-এর SITE_CONFIG অংশ সম্পাদনা করুন।";}}
@@ -300,9 +300,9 @@ $("ai_chat_close").addEventListener("click",()=>$("ai_chat_panel").classList.rem
 function addChat(text,who){const d=document.createElement("div");d.className="ai_msg "+who;d.textContent=text;$("ai_chat_messages").appendChild(d);$("ai_chat_messages").scrollTop=$("ai_chat_messages").scrollHeight;}
 function faqReply(q){
   const s=q.toLowerCase();
-  if(/price|দাম|মূল্য|টাকা|কত/.test(s))return "আমাদের মাসিক প্যাকেজ: Basic ৳300 (4GB RAM), Pro ৳600 (8GB RAM), Ultra ৳1,000 (16GB RAM)। CPU, storage ও bandwidth অর্ডার নিশ্চিত করার আগে জানানো হবে।";
+  if(/price|দাম|মূল্য|টাকা|কত/.test(s))return "আমাদের মাসিক প্যাকেজ: Basic ৳999 (4GB RAM), Pro ৳1,599 (8GB RAM), Ultra ৳2,999 (16GB RAM)। CPU, storage ও bandwidth অর্ডার নিশ্চিত করার আগে জানানো হবে।";
   if(/order|অর্ডার|কিনব|নেব/.test(s))return "Order form পূরণ করে Submit Order চাপুন। অর্ডার যাচাই করে টিম আপনার সঙ্গে যোগাযোগ করবে।";
-  if(/payment|পেমেন্ট|বিকাশ|বিকাশ|নগদ|রকেট/.test(s))return "অর্ডার নিশ্চিত হওয়ার আগে টাকা পাঠাবেন না। ওয়েবসাইটে অ্যাডমিন-নিশ্চিত পেমেন্ট নম্বর প্রকাশিত হলে সেটি ব্যবহার করুন।";
+  if(/payment|পেমেন্ট|বিকাশ|নগদ|রকেট/.test(s))return "অর্ডার নিশ্চিত হওয়ার আগে টাকা পাঠাবেন না। ওয়েবসাইটে অ্যাডমিন-নিশ্চিত পেমেন্ট নম্বর প্রকাশিত হলে সেটি ব্যবহার করুন।";
   if(/location|দেশ|লোকেশন|usa|germany|singapore/.test(s))return "USA, Germany, Singapore ও Netherlands পছন্দ হিসেবে নির্বাচন করতে পারেন। প্রকৃত availability অর্ডারের আগে নিশ্চিত করা হবে।";
   if(/setup|ubuntu|linux|সেটআপ/.test(s))return "আমরা Ubuntu/Linux initial setup, SSH ও basic server configuration সহায়তা দিতে পারি। কাজের পরিধি আগে নিশ্চিত করা হবে।";
   if(/human|agent|মানুষ|যোগাযোগ|whatsapp|সাপোর্ট/.test(s))return "মানব সহায়তার জন্য WhatsApp Support বাটন ব্যবহার করুন। নম্বর সেট না থাকলে অ্যাডমিনের সঙ্গে যোগাযোগের তথ্য যোগ করতে হবে।";
