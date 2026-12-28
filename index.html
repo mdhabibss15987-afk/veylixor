@@ -5,74 +5,312 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050a1f">
-<meta name="description" content="veylixor Cloud Infrastructure, VPS Hosting, Server Setup and Management.">
+<meta name="description" content="veylixor Cloud Infrastructure — VPS Hosting, Server Setup and Management.">
 <title>veylixor - Cloud Infrastructure</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{--bg:#050a1f;--panel:#0e1738;--panel2:#101e43;--line:#26365e;--blue:#2563eb;--cyan:#38bdf8;--muted:#94a3b8;--green:#16a34a;--red:#dc2626}
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#050a1f;color:#fff;margin:0;padding:20px;max-width:900px;margin:auto}
-h1{color:#38bdf8}h2{color:#e2e8f0}
-.card{background:#0e1738;padding:20px;border-radius:14px;margin:16px 0;border:1px solid #26365e}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #334155;background:#172554;color:white}
-label{display:block;margin-top:10px;color:#cbd5e1}
-button{background:#2563eb;color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.approve{background:#15803d}.reject{background:#dc2626}.refresh{background:#475569}.logout{background:#64748b}.copy-btn{background:#15803d}.whatsapp-btn{background:#16a34a}
-.order{background:#080f27;padding:15px;border-radius:10px;margin:12px 0;border:1px solid #334155;overflow-wrap:anywhere}
-.status{display:inline-block;padding:6px 10px;border-radius:6px;font-weight:bold;margin:8px 0}
-.pending{background:#854d0e}.approved{background:#166534}.rejected{background:#991b1b}
-.message{color:#38bdf8;font-weight:bold;overflow-wrap:anywhere}.small{color:#94a3b8;font-size:12px}
-#admin_card{display:none}
-#admin_panel{display:none}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#fff;margin:0;padding:16px;max-width:980px;margin-inline:auto;line-height:1.55}
+h1{color:var(--cyan)}h2{color:#e2e8f0;margin-top:0}h3{color:#e2e8f0}
+a{color:var(--cyan)}.hero{text-align:center;padding:26px 8px 18px}.hero h1{font-size:42px;margin:0 0 5px;letter-spacing:1px}.hero p{margin:5px;color:#cbd5e1}
+.card{background:var(--panel);padding:20px;border-radius:14px;margin:16px 0;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.package,.service{background:var(--panel2);padding:16px;border-radius:11px;margin:12px 0;line-height:1.6;border:1px solid var(--line)}
+.package.featured{border:1px solid var(--cyan)}.package-price{font-size:25px;color:var(--cyan);font-weight:bold}.package small,.small{color:var(--muted);font-size:12px}
+.price{color:var(--cyan);font-weight:bold}.package ul,.service ul{padding-left:21px;color:#cbd5e1}
+label{display:block;margin-top:11px;color:#cbd5e1;font-size:14px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #334155;background:#172554;color:white;font:inherit}
+textarea{min-height:90px;resize:vertical}input::placeholder,textarea::placeholder{color:#9ca3af}
+button,.button{display:inline-block;background:var(--blue);color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px;text-decoration:none;font:inherit;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}.approve{background:#15803d}.reject{background:var(--red)}.refresh{background:#475569}.logout{background:#64748b}.copy-btn{background:#15803d}.whatsapp-btn{background:var(--green)}
+.message{color:var(--cyan);font-weight:bold;overflow-wrap:anywhere;margin:10px 0}.error{color:#fca5a5}.success{color:#86efac}
 .payment-box{background:#080f27;border:1px solid #e11d48;border-radius:12px;padding:15px;margin:12px 0}
-.payment-number{font-size:26px;font-weight:bold;color:#f472b6;margin:14px 0}
+.payment-number{font-size:22px;font-weight:bold;color:#f472b6;margin:10px 0;overflow-wrap:anywhere}
 .payment-instruction{color:#cbd5e1;line-height:1.8;font-size:14px}
-.hidden{display:none!important}
-.hero{text-align:center;padding:20px 0}.hero h1{font-size:38px;margin-bottom:8px}
-.package,.service{background:#101e43;padding:16px;border-radius:10px;margin:12px 0;line-height:1.6;border:1px solid #26365e}
-.price{color:#38bdf8;font-weight:bold}.package-price{font-size:25px;color:#38bdf8;font-weight:bold}
-.package small{color:#94a3b8}.package.featured{border:1px solid #38bdf8}
-.footer{text-align:center;color:#94a3b8;padding:25px 10px;font-size:13px}
-ul{line-height:1.8;color:#cbd5e1;padding-left:22px}
-#ai_chat_toggle{position:fixed;left:18px;bottom:20px;z-index:1000;background:#2563eb;color:#fff;border:1px solid #38bdf8;border-radius:30px;padding:14px 18px;box-shadow:0 4px 18px #0009}
-#ai_chat_panel{display:none;position:fixed;left:16px;bottom:78px;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));z-index:1001;background:#0e1738;border:1px solid #38bdf8;border-radius:16px;box-shadow:0 12px 40px #000b;overflow:hidden;flex-direction:column}
-#ai_chat_panel.open{display:flex}
-.ai_chat_head{background:#101e43;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155}
-.ai_chat_head strong{color:#38bdf8}
-#ai_chat_close{background:#334155;padding:7px 11px;margin:0}
+.selected-price{background:#080f27;border:1px solid var(--cyan);border-radius:10px;padding:13px;margin:12px 0}
+.order{background:#080f27;padding:15px;border-radius:10px;margin:12px 0;border:1px solid #334155;overflow-wrap:anywhere}
+.status{display:inline-block;padding:5px 10px;border-radius:6px;font-weight:bold;margin:7px 0;font-size:13px}
+.pending{background:#854d0e}.approved{background:#166534}.rejected{background:#991b1b}
+.hidden{display:none!important}.footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+.notice{border-left:3px solid var(--cyan);padding:10px 13px;background:#080f27;color:#cbd5e1;border-radius:5px;font-size:13px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#admin_card,#admin_panel{display:none}
+#ai_chat_toggle{position:fixed;left:18px;bottom:20px;z-index:1000;background:var(--blue);color:#fff;border:1px solid var(--cyan);border-radius:30px;padding:13px 17px;box-shadow:0 4px 18px #0009}
+#ai_chat_panel{display:none;position:fixed;left:16px;bottom:78px;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));z-index:1001;background:var(--panel);border:1px solid var(--cyan);border-radius:16px;box-shadow:0 12px 40px #000b;overflow:hidden;flex-direction:column}
+#ai_chat_panel.open{display:flex}.ai_chat_head{background:var(--panel2);padding:13px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155}
+.ai_chat_head strong{color:var(--cyan)}#ai_chat_close{background:#334155;padding:7px 11px;margin:0}
 #ai_chat_messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
 .ai_msg{padding:10px 12px;border-radius:12px;max-width:88%;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-.ai_msg.bot{background:#172554;align-self:flex-start;color:#e2e8f0}
-.ai_msg.user{background:#1d4ed8;align-self:flex-end;color:#fff}
+.ai_msg.bot{background:#172554;align-self:flex-start;color:#e2e8f0}.ai_msg.user{background:#1d4ed8;align-self:flex-end;color:#fff}
 .ai_chat_form{display:flex;gap:7px;padding:10px;border-top:1px solid #334155;background:#080f27}
 #ai_chat_input{flex:1;min-width:0;margin:0}#ai_chat_send{margin:0;padding:10px 13px}
-.ai_chat_note{font-size:11px;color:#94a3b8;padding:0 12px 9px;background:#080f27}
-#whatsapp_float{position:fixed;right:15px;bottom:20px;z-index:999;background:#16a34a;color:white;padding:13px 17px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 18px #0009}
-.selected-price{background:#080f27;border:1px solid #38bdf8;border-radius:10px;padding:13px;margin:12px 0}
-@media(max-width:480px){
-body{padding:12px}.hero h1{font-size:32px}.card{padding:15px}
-#ai_chat_toggle{bottom:78px}
-#ai_chat_panel{bottom:132px;height:min(480px,calc(100vh - 150px))}
-#whatsapp_float{bottom:18px;right:12px}
-}
+.ai_chat_note{font-size:11px;color:var(--muted);padding:0 12px 9px;background:#080f27}
+#whatsapp_float{position:fixed;right:15px;bottom:20px;z-index:999;background:var(--green);color:white;padding:13px 17px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 18px #0009}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero h1{font-size:35px}}
+@media(max-width:480px){body{padding:12px}.card{padding:15px}#ai_chat_toggle{bottom:78px}#ai_chat_panel{bottom:132px;height:min(480px,calc(100vh - 150px))}#whatsapp_float{bottom:18px;right:12px}}
 </style>
 </head>
 <body>
-<div class="hero">
-<h1>veylixor</h1>
-<p>Powering the Digital Future</p>
-<p>VPS Hosting, Server Setup and Support</p>
-</div>
+<header class="hero">
+  <h1>veylixor</h1>
+  <p><b>Powering the Digital Future</b></p>
+  <p>VPS Hosting, Server Setup and Support</p>
+</header>
 
-<div class="card">
-<h2>Our Services</h2>
-<div class="service">
-<b>1. VPS Hosting</b>
-<p>Virtual private servers for websites, applications and business projects.</p>
-<ul><li>Basic, Pro and Ultra package options</li><li>Server location and configuration confirmed before payment</li><li>Order assistance through WhatsApp</li></ul>
-<span class="price">Starting from ৳999 / Month</span>
+<section class="card">
+  <h2>Our Services</h2>
+  <div class="service">
+    <b>1. VPS Hosting</b>
+    <p>Virtual private servers for websites, applications and business projects.</p>
+    <ul><li>Basic, Pro and Ultra package options</li><li>Server location and configuration confirmed before payment</li><li>Order assistance through WhatsApp</li></ul>
+    <span class="price">Starting from ৳999 / Month</span>
+  </div>
+  <div class="service">
+    <b>2. VPS Server Setup</b>
+    <p>Initial configuration of your VPS based on your project requirements.</p>
+    <ul><li>Ubuntu/Linux initial setup</li><li>SSH access and basic security configuration</li><li>Web server and application deployment assistance</li><li>Setup scope and service fee confirmed before work begins</li></ul>
+  </div>
+  <div class="service">
+    <b>3. Server Management & Support</b>
+    <p>Basic server maintenance and troubleshooting assistance for your VPS.</p>
+    <ul><li>Service availability depends on the selected support scope</li><li>Monitoring, updates and backup arrangements can be discussed</li><li>No uptime or recovery guarantee unless agreed in writing</li></ul>
+  </div>
+</section>
+
+<section class="card">
+  <h2>VPS Hosting Packages</h2>
+  <p class="small">প্যাকেজের রিসোর্স, লোকেশন ও সরবরাহকারী অনুযায়ী অর্ডার নিশ্চিত করা হবে।</p>
+  <div class="grid">
+    <div class="package">
+      <h3>Basic</h3><div class="package-price">৳999<small> / month</small></div>
+      <ul><li>4 GB RAM</li><li>Basic VPS usage</li><li>Standard support</li></ul>
+      <button type="button" onclick="choosePlan('Basic',300)">Choose Basic</button>
+    </div>
+    <div class="package featured">
+      <h3>Pro</h3><div class="package-price">৳1,599<small> / month</small></div>
+      <ul><li>8 GB RAM</li><li>Business projects</li><li>Priority order assistance</li></ul>
+      <button type="button" onclick="choosePlan('Pro',600)">Choose Pro</button>
+    </div>
+    <div class="package">
+      <h3>Ultra</h3><div class="package-price">৳2,999<small> / month</small></div>
+      <ul><li>16 GB RAM</li><li>Higher resource needs</li><li>Priority order assistance</li></ul>
+      <button type="button" onclick="choosePlan('Ultra',1000)">Choose Ultra</button>
+    </div>
+  </div>
+  <p class="notice">দ্রষ্টব্য: CPU core, SSD/NVMe storage, bandwidth, IPv4, server location এবং renewal terms সরবরাহকারীর কাছ থেকে নিশ্চিত না হওয়া পর্যন্ত নির্দিষ্ট করে প্রতিশ্রুতি দেওয়া হচ্ছে না।</p>
+</section>
+
+<section class="card" id="order_section">
+  <h2>Place Your VPS Order</h2>
+  <div id="db_status" class="message">Database connection যাচাই হচ্ছে…</div>
+  <form id="order_form">
+    <label for="customer_name">আপনার নাম *</label>
+    <input id="customer_name" maxlength="100" required placeholder="আপনার পূর্ণ নাম">
+    <label for="customer_email">ইমেইল</label>
+    <input id="customer_email" type="email" maxlength="160" placeholder="name@example.com">
+    <label for="customer_phone">মোবাইল নম্বর / WhatsApp *</label>
+    <input id="customer_phone" maxlength="30" required placeholder="01XXXXXXXXX">
+    <label for="plan">প্যাকেজ *</label>
+    <select id="plan" required>
+      <option value="">প্যাকেজ নির্বাচন করুন</option>
+      <option value="Basic">Basic — ৳999/month</option>
+      <option value="Pro">Pro — ৳1,599/month</option>
+      <option value="Ultra">Ultra — ৳2,999/month</option>
+      <option value="Custom">Custom requirement — আলোচনা সাপেক্ষে</option>
+    </select>
+    <div class="selected-price" id="selected_price">প্যাকেজ নির্বাচন করলে মূল্য এখানে দেখাবে।</div>
+    <label for="server_location">পছন্দের Server Location</label>
+    <select id="server_location">
+      <option value="Not specified">এখনো ঠিক করিনি</option>
+      <option value="USA">USA</option><option value="Germany">Germany</option>
+      <option value="Singapore">Singapore</option><option value="Netherlands">Netherlands</option>
+      <option value="Other">অন্যান্য / আলোচনা করব</option>
+    </select>
+    <label for="payment_method">পেমেন্ট মাধ্যম</label>
+    <select id="payment_method">
+      <option value="">পেমেন্ট মাধ্যম নির্বাচন করুন</option>
+      <option value="bKash">bKash</option><option value="Nagad">Nagad</option>
+      <option value="Rocket">Rocket</option><option value="Discuss first">আগে আলোচনা করতে চাই</option>
+    </select>
+    <label for="transaction_id">Transaction ID (পেমেন্ট করলে)</label>
+    <input id="transaction_id" maxlength="100" placeholder="পেমেন্টের Transaction ID">
+    <label for="notes">অতিরিক্ত প্রয়োজন / নোট</label>
+    <textarea id="notes" maxlength="1500" placeholder="আপনার প্রয়োজন, OS, CPU/storage বা অন্য তথ্য লিখুন"></textarea>
+    <button id="submit_order" type="submit">Submit Order</button>
+    <p id="order_message" class="message" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Payment Information</h2>
+  <p class="payment-instruction">অর্ডার নিশ্চিত হওয়ার আগে পেমেন্ট করবেন না। নিচের নম্বরগুলো সেটিংসে যোগ না করা পর্যন্ত এখানে নম্বর দেখানো হবে না।</p>
+  <div class="payment-box"><b>bKash</b><div class="payment-number" id="bkash_display">পেমেন্ট নম্বর সেট করা হয়নি</div><button class="copy-btn" type="button" onclick="copyPayment('bkash')">Copy Number</button></div>
+  <div class="payment-box"><b>Nagad</b><div class="payment-number" id="nagad_display">পেমেন্ট নম্বর সেট করা হয়নি</div><button class="copy-btn" type="button" onclick="copyPayment('nagad')">Copy Number</button></div>
+  <div class="payment-box"><b>Rocket</b><div class="payment-number" id="rocket_display">পেমেন্ট নম্বর সেট করা হয়নি</div><button class="copy-btn" type="button" onclick="copyPayment('rocket')">Copy Number</button></div>
+  <p class="small">শুধু অ্যাডমিনের নিশ্চিত করা নম্বর ব্যবহার করুন। ভুল নম্বরে টাকা পাঠালে veylixor দায় নিতে পারবে না।</p>
+</section>
+
+<section class="card">
+  <h2>Contact & Support</h2>
+  <p>অর্ডার বা সার্ভিস সম্পর্কে জানতে WhatsApp-এ যোগাযোগ করুন।</p>
+  <p id="contact_note" class="small">WhatsApp নম্বর সেটিংসে যোগ করা হলে বাটনটি কাজ করবে।</p>
+  <a id="whatsapp_link" class="button whatsapp-btn" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
+</section>
+
+<section class="card" id="admin_card">
+  <h2>Admin Login</h2>
+  <p class="small">শুধুমাত্র অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+  <form id="admin_login_form">
+    <label for="admin_email">Admin Email</label><input id="admin_email" type="email" required autocomplete="username">
+    <label for="admin_password">Password</label><input id="admin_password" type="password" required autocomplete="current-password">
+    <button type="submit" id="admin_login_btn">Login</button>
+  </form>
+  <p id="admin_login_message" class="message" aria-live="polite"></p>
+</section>
+
+<section class="card" id="admin_panel">
+  <h2>Admin Dashboard</h2>
+  <p id="admin_identity" class="small"></p>
+  <button class="refresh" id="refresh_orders" type="button">Refresh Orders</button>
+  <button class="logout" id="admin_logout" type="button">Logout</button>
+  <div id="admin_orders"></div>
+</section>
+
+<footer class="footer">
+  <p><b>veylixor</b> — Powering the Digital Future</p>
+  <p>VPS Hosting • Server Setup • Support</p>
+  <p>© <span id="year"></span> veylixor. All rights reserved.</p>
+  <p class="small">Service terms, resource availability and payment instructions are confirmed before an order is accepted.</p>
+</footer>
+
+<button id="ai_chat_toggle" type="button">Chat Support</button>
+<div id="ai_chat_panel" aria-label="Customer support chat">
+  <div class="ai_chat_head"><strong>veylixor Support</strong><button id="ai_chat_close" type="button">×</button></div>
+  <div id="ai_chat_messages"><div class="ai_msg bot">স্বাগতম! আমি veylixor-এর স্বয়ংক্রিয় সহায়তা। VPS প্যাকেজ, অর্ডার বা পেমেন্ট সম্পর্কে প্রশ্ন করুন।</div></div>
+  <form class="ai_chat_form" id="ai_chat_form"><input id="ai_chat_input" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off" required><button id="ai_chat_send" type="submit">Send</button></form>
+  <div class="ai_chat_note">এটি FAQ-ভিত্তিক সহায়তা; লাইভ AI নয়। প্রয়োজন হলে WhatsApp-এ যোগাযোগ করুন।</div>
 </div>
-<div class="service">
-<b>2. VPS Server Setup</b>
-<p>Initial configuration of your VPS based on your project requirements.</p>
-<ul><li>Ubuntu/Linux initial setup</li><li>
+<a id="whatsapp_float" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+/* ===================== SITE CONFIGURATION =====================
+   Supabase Project URL is prefilled from your earlier project.
+   Paste your project's PUBLIC anon/publishable key below.
+   Never paste service_role or secret keys into browser code.
+*/
+const SITE_CONFIG = {
+  supabaseUrl: "https://sofvpoatgwsijisfeova.supabase.co",
+  supabaseAnonKey: "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE",
+  whatsappNumber: "PASTE_WHATSAPP_NUMBER_WITH_COUNTRY_CODE",
+  payment: {
+    bkash: "01917716922",
+    nagad: "01917716922",
+    rocket: "01917716922"
+  }
+};
+/* ============================================================= */
+
+const PRICE = {Basic:999,Pro:1599,Ultra:2999};
+let supabaseClient = null;
+let currentAdmin = null;
+const $ = id => document.getElementById(id);
+const configured = value => value && !String(value).startsWith("PASTE_") && !String(value).startsWith("ADD_");
+function setMessage(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type;}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function normalizePhone(v){return String(v||"").replace(/[^\d]/g,"");}
+function choosePlan(plan,amount){$("plan").value=plan;$("selected_price").textContent=amount?`নির্বাচিত প্যাকেজ: ${plan} — ৳${amount} / মাস`:"Custom package — মূল্য আলোচনা সাপেক্ষে";$("order_section").scrollIntoView({behavior:"smooth"});}
+function updatePrice(){const p=$("plan").value;$("selected_price").textContent=PRICE[p]?`নির্বাচিত প্যাকেজ: ${p} — ৳${PRICE[p]} / মাস`:p==="Custom"?"Custom package — মূল্য আলোচনা সাপেক্ষে":"প্যাকেজ নির্বাচন করলে মূল্য এখানে দেখাবে।";}
+function setupPayment(){["bkash","nagad","rocket"].forEach(k=>{$(k+"_display").textContent=configured(SITE_CONFIG.payment[k])?SITE_CONFIG.payment[k]:"পেমেন্ট নম্বর সেট করা হয়নি";});}
+function copyPayment(k){const v=SITE_CONFIG.payment[k];if(!configured(v)){alert("এই পেমেন্ট নম্বরটি এখনো সেট করা হয়নি।");return;}navigator.clipboard?.writeText(v).then(()=>alert("নম্বর কপি হয়েছে।")).catch(()=>alert(v));}
+function setupWhatsApp(){const n=normalizePhone(SITE_CONFIG.whatsappNumber);const ok=n.length>=10&&!String(SITE_CONFIG.whatsappNumber).startsWith("PASTE_");const url=ok?"https://wa.me/"+n+"?text="+encodeURIComponent("Hello veylixor, I need support regarding VPS hosting."):"#";$("whatsapp_link").href=url;$("whatsapp_float").href=url;if(!ok){$("whatsapp_link").addEventListener("click",e=>{e.preventDefault();alert("WhatsApp নম্বর এখনো সেট করা হয়নি।");});$("whatsapp_float").addEventListener("click",e=>{e.preventDefault();alert("WhatsApp নম্বর এখনো সেট করা হয়নি।");});$("contact_note").textContent="WhatsApp নম্বর যোগ করতে HTML-এর SITE_CONFIG অংশ সম্পাদনা করুন।";}}
+function initSupabase(){
+  const key=SITE_CONFIG.supabaseAnonKey;
+  if(!window.supabase||!configured(key)){ $("db_status").textContent="Supabase চালু করতে SITE_CONFIG-এ আপনার public anon/publishable key বসান।";$("db_status").classList.add("error");return;}
+  try{supabaseClient=window.supabase.createClient(SITE_CONFIG.supabaseUrl,key);$("db_status").textContent="Supabase client প্রস্তুত। অর্ডার সাবমিটের সময় সংযোগ পরীক্ষা হবে।";}
+  catch(e){$("db_status").textContent="Supabase configuration error: "+e.message;$("db_status").classList.add("error");}
+}
+$("plan").addEventListener("change",updatePrice);
+$("order_form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!supabaseClient){setMessage("order_message","Database সেটআপ সম্পূর্ণ হয়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন অথবা WhatsApp-এ যোগাযোগ করুন।","error");return;}
+  const btn=$("submit_order");btn.disabled=true;btn.textContent="Submitting…";
+  const record={
+    customer_name:$("customer_name").value.trim(),
+    email:$("customer_email").value.trim()||null,
+    phone:$("customer_phone").value.trim(),
+    plan:$("plan").value,
+    server_location:$("server_location").value,
+    payment_method:$("payment_method").value||null,
+    transaction_id:$("transaction_id").value.trim()||null,
+    notes:$("notes").value.trim()||null,
+    status:"Pending"
+  };
+  if(!record.customer_name||!record.phone||!record.plan){setMessage("order_message","নাম, ফোন ও প্যাকেজ পূরণ করুন।","error");btn.disabled=false;btn.textContent="Submit Order";return;}
+  try{
+    const {error}=await supabaseClient.from("vps_orders").insert([record]);
+    if(error)throw error;
+    setMessage("order_message","আপনার অর্ডার জমা হয়েছে। অ্যাডমিন যাচাই করে যোগাযোগ করবেন।","success");
+    $("order_form").reset();updatePrice();
+  }catch(err){console.error(err);setMessage("order_message","অর্ডার জমা হয়নি: "+(err.message||"Database error")+"। Table/column ও RLS policy পরীক্ষা করুন।","error");}
+  finally{btn.disabled=false;btn.textContent="Submit Order";}
+});
+
+$("admin_card").style.display="block";
+$("admin_login_form").addEventListener("submit",async e=>{
+  e.preventDefault();if(!supabaseClient){setMessage("admin_login_message","আগে Supabase public key সেট করুন।","error");return;}
+  const btn=$("admin_login_btn");btn.disabled=true;
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email:$("admin_email").value.trim(),password:$("admin_password").value});
+    if(error)throw error;
+    currentAdmin=data.user;
+    $("admin_identity").textContent="Logged in: "+currentAdmin.email;
+    $("admin_panel").style.display="block";setMessage("admin_login_message","Login successful.","success");
+    await loadOrders();
+  }catch(err){setMessage("admin_login_message","Login failed: "+err.message,"error");}
+  finally{btn.disabled=false;}
+});
+async function loadOrders(){
+  if(!supabaseClient||!currentAdmin)return;
+  $("admin_orders").textContent="Loading orders…";
+  const {data,error}=await supabaseClient.from("vps_orders").select("*").order("created_at",{ascending:false});
+  if(error){$("admin_orders").textContent="Orders load হয়নি: "+error.message;return;}
+  if(!data||!data.length){$("admin_orders").textContent="কোনো অর্ডার পাওয়া যায়নি।";return;}
+  $("admin_orders").innerHTML=data.map(o=>{
+    const st=String(o.status||"Pending").toLowerCase();
+    const cls=st==="approved"?"approved":st==="rejected"?"rejected":"pending";
+    return `<div class="order"><b>Order #${safeText(o.id??"")}</b><br><span class="status ${cls}">${safeText(o.status||"Pending")}</span>
+    <p><b>নাম:</b> ${safeText(o.customer_name)}<br><b>ইমেইল:</b> ${safeText(o.email)}<br><b>ফোন:</b> ${safeText(o.phone)}<br><b>প্যাকেজ:</b> ${safeText(o.plan)}<br><b>লোকেশন:</b> ${safeText(o.server_location)}<br><b>পেমেন্ট:</b> ${safeText(o.payment_method)}<br><b>Transaction ID:</b> ${safeText(o.transaction_id)}<br><b>নোট:</b> ${safeText(o.notes)}<br><b>তারিখ:</b> ${safeText(o.created_at)}</p>
+    <button class="approve" type="button" onclick="changeOrderStatus(${JSON.stringify(o.id)} ,'Approved')">Approve</button>
+    <button class="reject" type="button" onclick="changeOrderStatus(${JSON.stringify(o.id)},'Rejected')">Reject</button></div>`;
+  }).join("");
+}
+async function changeOrderStatus(id,status){
+  if(!supabaseClient||!currentAdmin)return;
+  if(!confirm("এই অর্ডারটি "+status+" করবেন?"))return;
+  const {error}=await supabaseClient.from("vps_orders").update({status}).eq("id",id);
+  if(error){alert("Update failed: "+error.message);return;}
+  await loadOrders();
+}
+$("refresh_orders").addEventListener("click",loadOrders);
+$("admin_logout").addEventListener("click",async()=>{if(supabaseClient)await supabaseClient.auth.signOut();currentAdmin=null;$("admin_panel").style.display="none";$("admin_password").value="";setMessage("admin_login_message","Logged out.");});
+
+$("ai_chat_toggle").addEventListener("click",()=>$("ai_chat_panel").classList.toggle("open"));
+$("ai_chat_close").addEventListener("click",()=>$("ai_chat_panel").classList.remove("open"));
+function addChat(text,who){const d=document.createElement("div");d.className="ai_msg "+who;d.textContent=text;$("ai_chat_messages").appendChild(d);$("ai_chat_messages").scrollTop=$("ai_chat_messages").scrollHeight;}
+function faqReply(q){
+  const s=q.toLowerCase();
+  if(/price|দাম|মূল্য|টাকা|কত/.test(s))return "আমাদের মাসিক প্যাকেজ: Basic ৳300 (4GB RAM), Pro ৳600 (8GB RAM), Ultra ৳1,000 (16GB RAM)। CPU, storage ও bandwidth অর্ডার নিশ্চিত করার আগে জানানো হবে।";
+  if(/order|অর্ডার|কিনব|নেব/.test(s))return "Order form পূরণ করে Submit Order চাপুন। অর্ডার যাচাই করে টিম আপনার সঙ্গে যোগাযোগ করবে।";
+  if(/payment|পেমেন্ট|বিকাশ|বিকাশ|নগদ|রকেট/.test(s))return "অর্ডার নিশ্চিত হওয়ার আগে টাকা পাঠাবেন না। ওয়েবসাইটে অ্যাডমিন-নিশ্চিত পেমেন্ট নম্বর প্রকাশিত হলে সেটি ব্যবহার করুন।";
+  if(/location|দেশ|লোকেশন|usa|germany|singapore/.test(s))return "USA, Germany, Singapore ও Netherlands পছন্দ হিসেবে নির্বাচন করতে পারেন। প্রকৃত availability অর্ডারের আগে নিশ্চিত করা হবে।";
+  if(/setup|ubuntu|linux|সেটআপ/.test(s))return "আমরা Ubuntu/Linux initial setup, SSH ও basic server configuration সহায়তা দিতে পারি। কাজের পরিধি আগে নিশ্চিত করা হবে।";
+  if(/human|agent|মানুষ|যোগাযোগ|whatsapp|সাপোর্ট/.test(s))return "মানব সহায়তার জন্য WhatsApp Support বাটন ব্যবহার করুন। নম্বর সেট না থাকলে অ্যাডমিনের সঙ্গে যোগাযোগের তথ্য যোগ করতে হবে।";
+  return "আপনার প্রশ্নটি বুঝতে পারিনি। VPS package, price, order, payment বা server setup সম্পর্কে জিজ্ঞাসা করুন। আরও সহায়তার জন্য WhatsApp ব্যবহার করুন।";
+}
+$("ai_chat_form").addEventListener("submit",e=>{e.preventDefault();const q=$("ai_chat_input").value.trim();if(!q)return;addChat(q,"user");$("ai_chat_input").value="";setTimeout(()=>addChat(faqReply(q),"bot"),250);});
+$("year").textContent=new Date().getFullYear();
+setupPayment();setupWhatsApp();initSupabase();updatePrice();
+</script>
+</body>
+</html>
