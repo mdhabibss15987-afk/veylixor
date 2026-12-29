@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -216,7 +217,11 @@ $("ai_chat_close").addEventListener("click",()=>$("ai_chat_panel").classList.rem
 function addChat(text,who){const d=document.createElement("div");d.className="ai_msg "+who;d.textContent=text;$("ai_chat_messages").appendChild(d);$("ai_chat_messages").scrollTop=$("ai_chat_messages").scrollHeight;}
 function faqReply(q){
   const s=q.toLowerCase();
-  if(/price|দাম|মূল্য|টাকা|কত/.test(s))return "আমাদের মাসিক প্যাকেজ: Basic ৳999 (4GB RAM), Pro ৳1,599 (8GB RAM), Ultra ৳2,999 (16GB RAM)। CPU, storage ও bandwidth অর্ডার নিশ্চিত করার আগে জানানো হবে।";
+  // উত্তর একবারে একটি প্যাকেজের দাম দেখাবে
+  if(/4\s*gb|৪\s*জিবি|4\s*জিবি|চার\s*জিবি/.test(s))return "Basic প্যাকেজে ৪ GB RAM পাবেন। দাম ৳999 প্রতি মাসে।";
+  if(/8\s*gb|৮\s*জিবি|8\s*জিবি|আট\s*জিবি/.test(s))return "Pro প্যাকেজে ৮ GB RAM পাবেন। দাম ৳1,599 প্রতি মাসে।";
+  if(/16\s*gb|১৬\s*জিবি|16\s*জিবি|ষোল\s*জিবি/.test(s))return "Ultra প্যাকেজে ১৬ GB RAM পাবেন। দাম ৳2,999 প্রতি মাসে।";
+  if(/price|দাম|মূল্য|টাকা|কত/.test(s))return "কোন প্যাকেজের দাম জানতে চান? ৪ GB, ৮ GB নাকি ১৬ GB RAM?";
   if(/order|অর্ডার|কিনব|নেব/.test(s))return "Order form পূরণ করে Submit Order চাপুন। অর্ডার যাচাই করে টিম আপনার সঙ্গে যোগাযোগ করবে।";
   if(/payment|পেমেন্ট|বিকাশ|রকেট/.test(s))return "অর্ডার নিশ্চিত হওয়ার আগে টাকা পাঠাবেন না। bKash ও Rocket নম্বর ওয়েবসাইটের Payment Information অংশে দেওয়া আছে।";
   if(/location|দেশ|লোকেশন|usa|germany|singapore/.test(s))return "USA, Germany, Singapore ও Netherlands পছন্দ হিসেবে নির্বাচন করতে পারেন। প্রকৃত availability অর্ডারের আগে নিশ্চিত করা হবে।";
@@ -230,4 +235,3 @@ initSupabase();updatePrice();
 </script>
 </body>
 </html>
-
